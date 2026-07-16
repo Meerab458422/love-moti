@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>For My Love</title>
-    <!-- Tailwind CSS for beautiful styling -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
@@ -16,7 +15,6 @@
         .serif-font {
             font-family: 'Playfair Display', serif;
         }
-        /* Heart falling animation */
         @keyframes fall {
             0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
             100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
@@ -31,13 +29,11 @@
 </head>
 <body class="h-screen w-screen flex items-center justify-center p-4 relative">
 
-    <!-- Confetti Container -->
     <div id="confetti-container" class="absolute inset-0 pointer-events-none z-50"></div>
 
     <!-- ENVELOPE SCREEN (Step 0) -->
     <div id="step-0" class="w-[350px] bg-[#FFFBF6] rounded-2xl p-6 shadow-xl text-center cursor-pointer transition-all duration-500 transform hover:scale-105" onclick="goToStep(1)">
         <div class="w-[140px] h-[90px] bg-[#F1C7D0] rounded-xl mx-auto flex items-center justify-center relative">
-            <!-- Round Gold Seal with "Moti" text inside -->
             <div class="w-[65px] h-[65px] bg-[#D4AF37] rounded-full border-2 border-white flex items-center justify-center shadow-lg transform hover:scale-110 transition-transform">
                 <span class="text-white font-bold text-sm tracking-wider serif-font italic">Moti</span>
             </div>
@@ -51,7 +47,6 @@
     <!-- LETTER SCREEN (Step 1) -->
     <div id="step-1" class="hidden w-[400px] bg-[#FFFBF6] rounded-2xl p-7 shadow-xl">
         <p class="text-[#E28FA0] italic text-center text-sm">a letter to my love</p>
-        <!-- Typewriter Text -->
         <div class="text-[#7A2E3D] text-[15px] leading-relaxed mt-6 min-h-[180px] serif-font" id="typewriter-text"></div>
         <div class="text-center mt-6 hidden" id="next-btn-container">
             <button onclick="goToStep(2)" class="bg-[#7A2E3D] text-white px-7 py-3 rounded-full hover:bg-[#5f212c] transition-all font-semibold text-sm shadow-md">Read More 💖</button>
@@ -70,7 +65,6 @@
         <div class="absolute bottom-6 left-6">
             <button onclick="acceptProposal()" class="bg-[#7A2E3D] text-white px-8 py-3 rounded-full font-bold text-sm shadow-md hover:bg-[#5f212c] transition-all">Yes</button>
         </div>
-        <!-- Dodging No Button -->
         <button id="no-btn" onmouseover="dodge()" onclick="dodge()" class="absolute bottom-6 right-6 border border-[#7A2E3D] text-[#7A2E3D] bg-white px-8 py-3 rounded-full font-bold text-sm transition-all duration-200">No</button>
     </div>
 
@@ -86,13 +80,11 @@
         <p class="text-[#E28FA0] italic text-lg serif-font">forever yours</p>
     </div>
 
-    <!-- Logic Script -->
     <script>
-        const letterText = "My dearest love,\n\nFrom the moment you walked into my life, everything felt a little more like poetry.\n\nYour smile has a way of rewriting my worst days into my best ones.\n\nI don't say this lightly, and I don't say it because it's easy — I say it because it's true.\n\nI love you so much. Completely, quietly, and without asking for anything in return.\n\nSo here I am, laying my heart open on this little page...";
-        
-        let currentStep = 0;
-        let noAttempts = 0;
-        const funnyNoTexts = [
+        var letterText = "My dearest love,\n\nFrom the moment you walked into my life, everything felt a little more like poetry.\n\nYour smile has a way of rewriting my worst days into my best ones.\n\nI don't say this lightly, and I don't say it because it's easy — I say it because it's true.\n\nI love you so much. Completely, quietly, and without asking for anything in return.\n\nSo here I am, laying my heart open on this little page...";
+        var currentStep = 0;
+        var noAttempts = 0;
+        var funnyNoTexts = [
             "wait, come back...",
             "pretty please? 🥺",
             "think about it...",
@@ -101,8 +93,8 @@
         ];
 
         function goToStep(step) {
-            document.getElementById(step-${currentStep}).classList.add('hidden');
-            document.getElementById(step-${step}).classList.remove('hidden');
+            document.getElementById("step-" + currentStep).classList.add("hidden");
+            document.getElementById("step-" + step).classList.remove("hidden");
             currentStep = step;
 
             if (step === 1) {
@@ -111,35 +103,31 @@
         }
 
         function startTypewriter() {
-            const container = document.getElementById('typewriter-text');
-            let i = 0;
+            var container = document.getElementById("typewriter-text");
+            var i = 0;
             container.innerHTML = "";
-            const interval = setInterval(() => {
+            var interval = setInterval(function() {
                 if (i < letterText.length) {
-                    if (letterText[i] === '\n') {
-                        container.innerHTML += '<br>';
+                    if (letterText[i] === "\n") {
+                        container.innerHTML += "<br>";
                     } else {
                         container.innerHTML += letterText[i];
                     }
                     i++;
                 } else {
                     clearInterval(interval);
-                    document.getElementById('next-btn-container').classList.remove('hidden');
+                    document.getElementById("next-btn-container").classList.remove("hidden");
                 }
             }, 40);
         }
 
         function dodge() {
-            const btn = document.getElementById('no-btn');
-            const hint = document.getElementById('hint-text');
-            
-            // Random positions inside container limits
-            const x = Math.random() * 200 + 10;
-            const y = Math.random() * 200 + 40;
-            
-            btn.style.left = ${x}px;
-            btn.style.top = ${y}px;
-            
+            var btn = document.getElementById("no-btn");
+            var hint = document.getElementById("hint-text");
+            var x = Math.random() * 200 + 10;
+            var y = Math.random() * 200 + 40;
+            btn.style.left = x + "px";
+            btn.style.top = y + "px";
             noAttempts++;
             hint.innerText = funnyNoTexts[Math.min(noAttempts, funnyNoTexts.length - 1)];
         }
@@ -150,17 +138,16 @@
         }
 
         function startHeartRain() {
-            const container = document.getElementById('confetti-container');
-            setInterval(() => {
-                const heart = document.createElement('div');
-                heart.classList.add('heart-particle');
-                heart.innerHTML = '❤️';
-                heart.style.left = Math.random() * 100 + 'vw';
-                heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
-                heart.style.fontSize = (Math.random() * 15 + 10) + 'px';
+            var container = document.getElementById("confetti-container");
+            setInterval(function() {
+                var heart = document.createElement("div");
+                heart.classList.add("heart-particle");
+                heart.innerHTML = "❤️";
+                heart.style.left = (Math.random() * 100) + "vw";
+                heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+                heart.style.fontSize = (Math.random() * 15 + 10) + "px";
                 container.appendChild(heart);
-                
-                setTimeout(() => heart.remove(), 5000);
+                setTimeout(function() { heart.remove(); }, 5000);
             }, 150);
         }
     </script>
